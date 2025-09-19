@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type Theme, type ThemeProviderProps } from "../../types/theme";
+import type { Theme, ThemeProviderProps } from "../../types/theme";
 import { ThemeProviderContext } from "../../contexts/theme-context";
 
 export default function ThemeProvider({
@@ -9,7 +9,7 @@ export default function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
   );
 
   useEffect(() => {
